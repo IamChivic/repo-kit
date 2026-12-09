@@ -3,11 +3,79 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Repo Kit — GitHub contents console</title>
+<title>Repo Kit — Manage GitHub repos from your phone</title>
+<meta name="description" content="Browse a GitHub repository, add files and push one commit from your phone. Your token stays in the tab and is never saved." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Chivic" />
+<meta name="theme-color" content="#141618" />
+<link rel="canonical" href="https://iamchivic.github.io/repo-kit/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141618'/%3E%3Cpath d='M8 11h11l5 5v5H8z' fill='none' stroke='%23eceeef' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Repo Kit" />
+<meta property="og:title" content="Repo Kit — Manage GitHub repos from your phone" />
+<meta property="og:description" content="Browse a GitHub repository, add files and push one commit from your phone. Your token stays in the tab and is never saved." />
+<meta property="og:url" content="https://iamchivic.github.io/repo-kit/" />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Repo Kit — Manage GitHub repos from your phone" />
+<meta name="twitter:description" content="Browse a GitHub repository, add files and push one commit from your phone. Your token stays in the tab and is never saved." />
+<meta name="twitter:creator" content="@chivic" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://iamchivic.github.io/repo-kit/#app",
+      "name": "Repo Kit",
+      "url": "https://iamchivic.github.io/repo-kit/",
+      "description": "Browse a GitHub repository, add files and push one commit from your phone. Your token stays in the tab and is never saved.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Browse repository contents",
+        "Upload many files in one commit",
+        "Delete files",
+        "Create a repository"
+      ],
+      "author": { "@id": "https://iamchivic.github.io/repo-kit/#author" },
+      "publisher": { "@id": "https://iamchivic.github.io/repo-kit/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://iamchivic.github.io/repo-kit/#author",
+      "name": "Chivic",
+      "url": "https://github.com/IamChivic"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://iamchivic.github.io/repo-kit/#page",
+      "url": "https://iamchivic.github.io/repo-kit/",
+      "name": "Repo Kit — Manage GitHub repos from your phone",
+      "isPartOf": { "@id": "https://iamchivic.github.io/repo-kit/#app" },
+      "about": { "@id": "https://iamchivic.github.io/repo-kit/#app" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -29,6 +97,8 @@
     <h1>Manage repos from your phone.</h1>
     <p class="lede">Browse a repository, add files and push a commit. Your token stays in this tab.</p>
   </header>
+
+  <main>
 
   <!-- CONNECT -->
   <section class="panel" id="panel-connect">
@@ -109,9 +179,11 @@
     </div>
   </section>
 
+  </main>
+
   <footer class="cap">
-    <span>Repo Kit</span>
-    <span>Session only</span>
+    <span>Session only &middot; <a href="privacy.html">Privacy</a></span>
+    <span>Made with <span class="heart" aria-hidden="true">&#10084;&#65039;</span><span class="visually-hidden">love</span> by Chivic</span>
   </footer>
 
 </div>
