@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Repo Kit — GitHub contents console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topbar cap">
+  <span>Repo Kit</span>
+  <span>GitHub &middot; Contents API</span>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="hero-meta cap">
+      <span>Console / 01</span>
+      <div class="status" id="status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">not connected</span>
+      </div>
+    </div>
+    <h1>Manage repos from your phone.</h1>
+    <p class="lede">Browse a repository, add files and push a commit. Your token stays in this tab.</p>
+  </header>
+
+  <!-- CONNECT -->
+  <section class="panel" id="panel-connect">
+    <div class="panel-head">
+      <span class="cap">/0.1</span>
+      <h2>Connect</h2>
+    </div>
+    <p class="panel-note">Use a fine-grained personal access token with read and write access to Contents and Administration on the repos you want to manage.</p>
+    <label class="cap" for="token">Personal access token</label>
+    <input class="field" type="password" id="token" placeholder="github_pat_..." autocomplete="off" />
+    <button class="btn-primary" id="btn-connect">Connect</button>
+  </section>
+
+  <!-- REPO -->
+  <section class="panel hidden" id="panel-repo">
+    <div class="panel-head">
+      <span class="cap">/0.2</span>
+      <h2>Repository</h2>
+    </div>
+    <label class="cap" for="repo-select">Choose a repository</label>
+    <select class="field" id="repo-select">
+      <option value="">Loading&hellip;</option>
+    </select>
+    <div class="new-repo-toggle">
+      <button class="btn-ghost" id="btn-toggle-new-repo">or create a new repository</button>
+    </div>
+    <div id="new-repo-form" class="hidden sub-form">
+      <label class="cap" for="new-repo-name">Repository name</label>
+      <input class="field" type="text" id="new-repo-name" placeholder="my-project" />
+      <label class="cap" for="new-repo-desc">Description (optional)</label>
+      <input class="field" type="text" id="new-repo-desc" placeholder="What this repo is for" />
+      <div class="checkbox-row">
+        <input type="checkbox" id="new-repo-private" checked />
+        <label for="new-repo-private">Private repository</label>
+      </div>
+      <button class="btn-secondary" id="btn-create-repo">Create repository</button>
+    </div>
+  </section>
+
+  <!-- BROWSE + UPLOAD -->
+  <section class="panel hidden" id="panel-files">
+    <div class="panel-head">
+      <span class="cap">/0.3</span>
+      <h2>Browse<span class="cap hint" id="repo-hint"></span></h2>
+    </div>
+    <div class="path-row">
+      <span class="cap path-label">Path</span>
+      <span class="path-crumbs" id="path-crumbs">/</span>
+    </div>
+    <div class="file-list" id="file-list">
+      <div class="empty-note">Loading&hellip;</div>
+    </div>
+
+    <div class="panel-head">
+      <span class="cap">/0.4</span>
+      <h2>Upload here</h2>
+    </div>
+    <div class="upload-btns">
+      <button class="btn-secondary" id="btn-pick-file">Choose file(s)</button>
+      <button class="btn-secondary" id="btn-pick-folder">Choose folder</button>
+    </div>
+    <input type="file" id="file-input" multiple />
+    <input type="file" id="folder-input" webkitdirectory directory multiple />
+    <div class="pending-list" id="pending-list"></div>
+    <label class="cap" for="commit-msg">Commit message</label>
+    <input class="field" type="text" id="commit-msg" placeholder="Update files" />
+    <button class="btn-primary" id="btn-commit" disabled>Commit &amp; push</button>
+  </section>
+
+  <!-- LOG -->
+  <section class="panel" id="panel-log">
+    <div class="log-header cap">
+      <span>Activity / live</span>
+      <button type="button" class="log-clear" id="log-clear">clear</button>
+    </div>
+    <div class="log" id="log">
+      <div class="line info">waiting for connection&hellip;</div>
+    </div>
+  </section>
+
+  <footer class="cap">
+    <span>Repo Kit</span>
+    <span>Session only</span>
+  </footer>
+
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
