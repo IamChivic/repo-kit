@@ -107,9 +107,11 @@
     <p>The page loads a few resources from other companies. Each of them sees your IP address and the page you came from, as with any web request.</p>
     <ul>
       <li><strong>GitHub</strong> (<code>api.github.com</code>) — the repository calls you start. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub privacy statement</a>.</li>
-      <li><strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>), with <strong>esm.sh</strong> as a fallback — the Octokit library.</li>
+      <li><strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>), with <strong>esm.sh</strong> as a fallback — the Octokit library, and the Socializer styles and script for the share buttons.</li>
+      <li><strong>Cloudflare cdnjs</strong> (<code>cdnjs.cloudflare.com</code>) — the Font Awesome icon font used by the share buttons.</li>
       <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) — the page typefaces.</li>
     </ul>
+    <p>The share buttons send nothing on their own. When you press one, your browser opens that network in a small window with the page link and its title. From that point the network's own privacy policy applies.</p>
 
     <h2>5. Hosting</h2>
     <p>This site is served by GitHub Pages. GitHub keeps standard web server logs, which include IP addresses, for security and operation. The page owner cannot read those logs.</p>

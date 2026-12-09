@@ -52,6 +52,7 @@ The move is fast-forward only. If someone else pushes first, GitHub rejects the 
 | `index.html` | Markup only |
 | `styles.css` | All CSS |
 | `app.js` | All logic, ES module |
+| `share.js` | Builds the share bar with [Socializer](https://github.com/vaakash/socializer) |
 | `privacy.html` | Privacy policy |
 
 Live at <https://iamchivic.github.io/repo-kit/>.

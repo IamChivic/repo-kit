@@ -23,11 +23,12 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Repo Kit — Manage GitHub repos from your phone" />
 <meta name="twitter:description" content="Browse a GitHub repository, add files and push one commit from your phone. Your token stays in the tab and is never saved." />
-<meta name="twitter:creator" content="@chivic" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/css/socializer.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="styles.css">
 
 <script type="application/ld+json">
@@ -96,6 +97,14 @@
     </div>
     <h1>Manage repos from your phone.</h1>
     <p class="lede">Browse a repository, add files and push a commit. Your token stays in this tab.</p>
+    <div class="share-row">
+      <span class="cap">Share</span>
+      <ul class="socializer"
+          data-features="40px,circle,icon-white,opacity"
+          data-sites="x,linkedin,whatsapp,telegram,email"
+          data-meta-description="Browse a GitHub repo, add files and push one commit from your phone."
+          aria-label="Share Repo Kit"></ul>
+    </div>
   </header>
 
   <main>
@@ -188,6 +197,8 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/js/socializer.min.js"></script>
+<script src="share.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
