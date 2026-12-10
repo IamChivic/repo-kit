@@ -8,6 +8,7 @@
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Chivic" />
 <meta name="theme-color" content="#141618" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <link rel="canonical" href="https://iamchivic.github.io/repo-kit/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141618'/%3E%3Cpath d='M8 11h11l5 5v5H8z' fill='none' stroke='%23eceeef' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
@@ -34,8 +35,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/css/socializer.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/css/socializer.min.css" integrity="sha384-1vlVvDTEdunEo9o2b5vne6C0rj+33HZj5i69ithaLl+yj4qAyk3bFc/m94H/u8Lj" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha384-nRgPTkuX86pH8yjPJUAFuASXQSSl2/bBUiNV47vSYpKFxHJhbcrGnmlYpYJMeD7a" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="styles.css">
 
 <script type="application/ld+json">
@@ -61,9 +64,12 @@
       },
       "featureList": [
         "Browse repository contents",
+        "Filter the repository list",
         "Upload many files in one commit",
+        "Open and edit a text file",
         "Delete files",
-        "Create a repository"
+        "Create a repository",
+        "Install on the home screen and open offline"
       ],
       "author": { "@id": "https://iamchivic.github.io/repo-kit/#author" },
       "publisher": { "@id": "https://iamchivic.github.io/repo-kit/#author" }
@@ -136,10 +142,13 @@
       <span class="cap">/0.2</span>
       <h2>Repository</h2>
     </div>
+    <label class="cap" for="repo-filter">Filter</label>
+    <input class="field" type="search" id="repo-filter" placeholder="type part of a repo name" autocomplete="off" />
     <label class="cap" for="repo-select">Choose a repository</label>
     <select class="field" id="repo-select">
       <option value="">Loading&hellip;</option>
     </select>
+    <p class="cap filter-note" id="repo-count"></p>
     <div class="new-repo-toggle">
       <button class="btn-ghost" id="btn-toggle-new-repo">or create a new repository</button>
     </div>
@@ -186,6 +195,21 @@
     <button class="btn-primary" id="btn-commit" disabled>Commit &amp; push</button>
   </section>
 
+  <!-- EDIT FILE -->
+  <section class="panel hidden" id="panel-editor">
+    <div class="panel-head">
+      <span class="cap">/0.5</span>
+      <h2>Edit<span class="cap hint" id="editor-path"></span></h2>
+    </div>
+    <p class="panel-note">This writes one commit to the default branch. Text files only, up to 512&nbsp;KB.</p>
+    <label class="cap" for="editor-text">File content</label>
+    <textarea class="field editor-field" id="editor-text" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div class="editor-actions">
+      <button class="btn-secondary" id="btn-editor-close">Close</button>
+      <button class="btn-primary" id="btn-editor-save" disabled>Save &amp; commit</button>
+    </div>
+  </section>
+
   <!-- LOG -->
   <section class="panel" id="panel-log">
     <div class="log-header cap">
@@ -206,7 +230,7 @@
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/js/socializer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/vaakash/socializer@eca4b26/js/socializer.min.js" integrity="sha384-j75B8KMNGKpSguQu2K6MYxno+S16vdP/7cZAZhqBZIx8ZFNggsBhazytjjKYKNka" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="share.js"></script>
 <script type="module" src="app.js"></script>
 </body>

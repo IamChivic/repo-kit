@@ -1,18 +1,15 @@
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
+// Octokit is served from this site (vendor/octokit.js), not a CDN.
 let Octokit;
 try {
-  ({ Octokit } = await import("https://cdn.jsdelivr.net/npm/@octokit/rest@20/+esm"));
-} catch (e1) {
-  try {
-    ({ Octokit } = await import("https://esm.sh/@octokit/rest@20"));
-  } catch (e2) {
-    document.getElementById("log").innerHTML =
-      `<div class="line err">could not load Octokit library: ${esc(e1.message)} / ${esc(e2.message)}</div>` +
-      `<div class="line info">check your internet connection and reload the page</div>`;
-    throw e2;
-  }
+  ({ Octokit } = await import("./vendor/octokit.js"));
+} catch (err) {
+  document.getElementById("log").innerHTML =
+    `<div class="line err">could not load the Octokit library: ${esc(err.message)}</div>` +
+    `<div class="line info">check your internet connection and reload the page</div>`;
+  throw err;
 }
 
 let octokit = null;
@@ -100,6 +97,24 @@ el("btn-connect").addEventListener("click", async () => {
 });
 
 // ---------- REPO LIST ----------
+let repoQuery = "";
+
+function renderRepoOptions() {
+  const select = el("repo-select");
+  const query = repoQuery.trim().toLowerCase();
+  const list = query ? repos.filter((r) => r.full_name.toLowerCase().includes(query)) : repos;
+  const keep = select.value;
+  select.innerHTML = `<option value="">${list.length ? "Select a repository…" : "No repository matches"}</option>` +
+    list.map((r) => `<option value="${esc(r.full_name)}">${esc(r.full_name)}${r.private ? " (private)" : ""}</option>`).join("");
+  if (keep && list.some((r) => r.full_name === keep)) select.value = keep;
+  select.disabled = list.length === 0;
+  el("repo-count").textContent = repos.length === 0
+    ? ""
+    : query
+      ? `${list.length} of ${repos.length} repos match`
+      : `${repos.length} repos, most recently updated first`;
+}
+
 async function loadRepos() {
   const select = el("repo-select");
   select.innerHTML = `<option value="">Loading…</option>`;
@@ -108,14 +123,19 @@ async function loadRepos() {
       per_page: 100,
       sort: "updated",
     });
-    select.innerHTML = `<option value="">Select a repository…</option>` +
-      repos.map((r) => `<option value="${esc(r.full_name)}">${esc(r.full_name)}${r.private ? " (private)" : ""}</option>`).join("");
+    renderRepoOptions();
     log(`loaded ${repos.length} repositories`, "ok");
   } catch (err) {
     log(`could not load repositories: ${err.message}`, "err");
     select.innerHTML = `<option value="">Failed to load</option>`;
+    select.disabled = true;
   }
 }
+
+el("repo-filter").addEventListener("input", (e) => {
+  repoQuery = e.target.value;
+  renderRepoOptions();
+});
 
 el("repo-select").addEventListener("change", async (e) => {
   const fullName = e.target.value;
@@ -127,6 +147,7 @@ el("repo-select").addEventListener("change", async (e) => {
   }
   currentRepo = { owner: repo.owner.login, name: repo.name, default_branch: repo.default_branch };
   currentPath = "";
+  closeEditor(true);
   log(`switched to ${fullName}`, "cmd");
   show("panel-files");
   el("repo-hint").textContent = `${fullName} · default branch ${repo.default_branch}`;
@@ -203,6 +224,9 @@ async function loadDirectory() {
       if (item.type === "dir") {
         makeRowButton(row, () => { currentPath = item.path; loadDirectory(); });
       } else {
+        row.classList.add("file");
+        row.title = `open ${item.path}`;
+        makeRowButton(row, () => openEditor(item));
         const del = document.createElement("button");
         del.className = "btn-danger-ghost";
         del.textContent = "delete";
@@ -338,3 +362,115 @@ el("btn-commit").addEventListener("click", async () => {
 });
 
 el("log-clear").addEventListener("click", () => { logEl.innerHTML = ""; });
+
+// ---------- EDIT A TEXT FILE ----------
+const EDIT_LIMIT = 512 * 1024; // 512 KB
+let editing = null; // { path, sha, original }
+
+function formatSize(bytes) {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes >= 1024) return `${Math.max(1, Math.round(bytes / 1024))} kb`;
+  return `${bytes} B`;
+}
+
+function base64ToBytes(b64) {
+  const binary = atob(String(b64).replace(/\s+/g, ""));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function decodeText(bytes) {
+  if (bytes.includes(0)) return null; // a null byte means a binary file
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+async function openEditor(item) {
+  if (typeof item.size === "number" && item.size > EDIT_LIMIT) {
+    log(`cannot edit ${item.path}: ${formatSize(item.size)} is over the ${formatSize(EDIT_LIMIT)} limit`, "err");
+    return;
+  }
+  log(`reading ${item.path}…`, "cmd");
+  try {
+    const res = await octokit.rest.repos.getContent({
+      owner: currentRepo.owner, repo: currentRepo.name, path: item.path,
+    });
+    const data = res.data;
+    if (Array.isArray(data) || data.type !== "file") {
+      log(`${item.path} is not a file`, "err");
+      return;
+    }
+    const text = decodeText(base64ToBytes(data.content));
+    if (text === null) {
+      log(`${item.path} is not a UTF-8 text file — this tool cannot edit it`, "err");
+      return;
+    }
+    editing = { path: data.path, sha: data.sha, original: text };
+    el("editor-path").textContent = data.path;
+    el("editor-text").value = text;
+    el("btn-editor-save").disabled = false;
+    show("panel-editor");
+    el("panel-editor").scrollIntoView({ block: "start", behavior: "smooth" });
+    log(`opened ${data.path}`, "ok");
+  } catch (err) {
+    log(`could not read ${item.path}: ${err.message}`, "err");
+  }
+}
+
+function closeEditor(force) {
+  if (!force && editing && el("editor-text").value !== editing.original) {
+    if (!confirm(`Discard the changes to ${editing.path}?`)) return;
+  }
+  editing = null;
+  el("editor-text").value = "";
+  el("editor-path").textContent = "";
+  el("btn-editor-save").disabled = true;
+  hide("panel-editor");
+}
+
+el("btn-editor-close").addEventListener("click", () => closeEditor(false));
+
+el("btn-editor-save").addEventListener("click", async () => {
+  if (!editing || !currentRepo) return;
+  const text = el("editor-text").value;
+  const bytes = new TextEncoder().encode(text);
+  if (bytes.length > EDIT_LIMIT) {
+    log(`cannot save: ${formatSize(bytes.length)} is over the ${formatSize(EDIT_LIMIT)} limit`, "err");
+    return;
+  }
+  const btn = el("btn-editor-save");
+  btn.disabled = true;
+  log(`saving ${editing.path}…`, "cmd");
+  try {
+    const res = await octokit.rest.repos.createOrUpdateFileContents({
+      owner: currentRepo.owner,
+      repo: currentRepo.name,
+      path: editing.path,
+      message: `Update ${editing.path}`,
+      content: base64FromArrayBuffer(bytes.buffer),
+      sha: editing.sha,
+      branch: currentRepo.default_branch,
+    });
+    editing.sha = res.data.content.sha;
+    editing.original = text;
+    log(`saved ${editing.path} in commit ${res.data.commit.sha.slice(0, 7)}`, "ok");
+    await loadDirectory();
+  } catch (err) {
+    log(`could not save ${editing.path}: ${err.message}`, "err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ---------- INSTALLABLE APP ----------
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("sw.js")
+      .catch((err) => log(`offline copy off: ${err.message}`, "info"));
+  });
+}

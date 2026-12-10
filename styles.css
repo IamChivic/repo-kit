@@ -385,6 +385,29 @@ footer a:hover{color:var(--ink);text-decoration-color:var(--ink);}
 .legal a:hover{color:var(--ink);}
 .legal .back{display:inline-block;margin-bottom:8px;}
 
+/* repo filter */
+.filter-note{margin:-8px 0 18px;}
+
+/* file rows that open the editor */
+.file-row.file{cursor:pointer;}
+
+/* text editor */
+.editor-field{
+  min-height:220px;
+  height:auto;
+  padding:12px 14px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  line-height:1.65;
+  resize:vertical;
+  white-space:pre;
+  overflow-wrap:normal;
+  overflow-x:auto;
+}
+.editor-actions{display:flex;gap:10px;}
+.editor-actions .btn-secondary{flex:0 0 auto;}
+.editor-actions .btn-primary{flex:1;width:auto;}
+
 @media (max-width:420px){
   footer{flex-direction:column;gap:6px;}
   .legal .back{margin-bottom:4px;}

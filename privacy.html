@@ -8,6 +8,7 @@
 <meta name="robots" content="index, follow" />
 <meta name="author" content="Chivic" />
 <meta name="theme-color" content="#141618" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <link rel="canonical" href="https://iamchivic.github.io/repo-kit/privacy.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141618'/%3E%3Cpath d='M8 11h11l5 5v5H8z' fill='none' stroke='%23eceeef' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
@@ -110,15 +111,17 @@
 
     <h2>3. No cookies and no tracking</h2>
     <p>Repo Kit sets no cookies and uses no analytics, advertising or tracking pixels. The page owner gets no statistics about your visit.</p>
+    <p>To let the app open without a network, the browser can keep a copy of the page files in its own cache. That cache holds the page, not your token and not your file content.</p>
 
     <h2>4. Third parties</h2>
     <p>The page loads a few resources from other companies. Each of them sees your IP address and the page you came from, as with any web request.</p>
     <ul>
       <li><strong>GitHub</strong> (<code>api.github.com</code>) — the repository calls you start. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener">GitHub privacy statement</a>.</li>
-      <li><strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>), with <strong>esm.sh</strong> as a fallback — the Octokit library, and the Socializer styles and script for the share buttons.</li>
+      <li><strong>jsDelivr</strong> (<code>cdn.jsdelivr.net</code>) — the Socializer styles and script for the share buttons.</li>
       <li><strong>Cloudflare cdnjs</strong> (<code>cdnjs.cloudflare.com</code>) — the Font Awesome icon font used by the share buttons.</li>
       <li><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>, <code>fonts.gstatic.com</code>) — the page typefaces.</li>
     </ul>
+    <p>The Octokit library, which talks to GitHub, is served from this site. It is not a third party.</p>
     <p>The share buttons send nothing on their own. When you press one, your browser opens that network in a small window with the page link and its title. From that point the network's own privacy policy applies.</p>
 
     <h2>5. Hosting</h2>
